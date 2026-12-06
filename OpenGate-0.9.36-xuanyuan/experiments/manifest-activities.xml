@@ -1,0 +1,11 @@
+        <activity android:name=".ExposureGpuProbeActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".SamplingGpuProbeActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".NoiseGpuProbeActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".LoficPipelineProbeActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".TrackingProbeActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".DirectVideoProbeActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".ExtensionProbeActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".RoutingProbeActivity" android:exported="true" android:permission="android.permission.DUMP" android:screenOrientation="landscape" />
+        <activity android:name=".CaptureSizeProbeActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".ResolutionProbeActivity" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".CapabilityProbeActivity" android:exported="true" android:permission="android.permission.DUMP" />

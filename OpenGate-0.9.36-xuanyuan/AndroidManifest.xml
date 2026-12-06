@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.opengatelab.camera" android:versionCode="65" android:versionName="0.9.36">
+    <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="true" />
+    <queries><package android:name="com.android.camera" /></queries>
+    <application android:label="Open Gate" android:icon="@drawable/app_icon" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:supportsRtl="true">
+        <uses-library android:name="camerax-vendor-extensions.jar" android:required="false" />
+        <receiver android:name=".DiagnosticReceiver" android:exported="true" android:permission="android.permission.DUMP" />
+        <activity android:name=".RearPreviewActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" android:exported="true" android:permission="android.permission.DUMP" android:taskAffinity="cn.opengatelab.camera.rear" android:excludeFromRecents="true" android:resizeableActivity="true" android:allowEmbedded="true"><meta-data android:name="miui.rear.policy" android:value="1" /></activity>
+        <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" >
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+    </application>
+</manifest>

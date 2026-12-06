@@ -1,0 +1,37 @@
+{
+  "opencvVersion": "4.13.0",
+  "opencvSource": "https://repo.maven.apache.org/maven2/org/opencv/opencv/4.13.0/opencv-4.13.0.aar",
+  "nanoProject": "https://github.com/HonglinChu/NanoTrack",
+  "modelSource": "https://github.com/HonglinChu/SiamTrackers/tree/master/NanoTrack/models/nanotrackv2",
+  "modelFilesGitBlobsVerified": true,
+  "files": {
+    "experiments/assets/tracking/nanotrack_backbone_sim.onnx": {
+      "bytes": 1056849,
+      "sha256": "530bdd0cd00f19afab79a863e71ba71e3312395a5dc9151af675082bdaaa2fc4"
+    },
+    "experiments/assets/tracking/nanotrack_head_sim.onnx": {
+      "bytes": 726198,
+      "sha256": "0d8c0637be849f092cc7236cae02e55c8b9455ebe37ba50601d6115db4247cd9"
+    },
+    "experiments/jniLibs/arm64-v8a/libc++_shared.so": {
+      "bytes": 1292904,
+      "sha256": "4397241b4bd20a8e579bfb41d21107857e12985f6a01ca0c2a5f83380d1270b4"
+    },
+    "experiments/jniLibs/arm64-v8a/libopencv_java4.so": {
+      "bytes": 23972544,
+      "sha256": "d331aac20d0a76981ea652f7df7978e3b82ccc46d5926dc7c394d33c813694ab"
+    },
+    "experiments/libs/opencv-core-4.13.0.jar": {
+      "bytes": 202354,
+      "sha256": "84c4bf27244482b71afd274b8def0eb4556d94e40387d7e425bbf501d56b8db4"
+    }
+  },
+  "scope": "experimental build only; default release has no OpenCV or tracking models",
+  "uiMotionReference": {
+    "project": "Clean Your TV",
+    "source": "https://github.com/Gathin23/cleanyourtv",
+    "license": "MIT",
+    "licenseFile": "licenses/Clean-Your-TV-MIT.txt",
+    "scope": "spring motion reference; no external runtime dependency or assets"
+  }
+}

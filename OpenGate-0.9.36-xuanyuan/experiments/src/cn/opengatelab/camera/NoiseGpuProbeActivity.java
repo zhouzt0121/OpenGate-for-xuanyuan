@@ -1,0 +1,38 @@
+package cn.opengatelab.camera;
+
+import android.app.*;import android.os.*;import android.opengl.*;import android.widget.TextView;
+import java.nio.*;import java.io.*;import java.util.*;import org.json.*;
+
+/** DUMP-only GPU image-quality checks. Never opens a camera or microphone. */
+public class NoiseGpuProbeActivity extends Activity {
+    private static final int W=64,H=32,N=W*H;
+    private TemporalNoiseReducer reducer;private int source;private long time=1000000000L;
+    private final float[] matrix=new float[16];
+    private final IntBuffer upload=ByteBuffer.allocateDirect(N*4).order(ByteOrder.nativeOrder()).asIntBuffer();
+    private final IntBuffer download=ByteBuffer.allocateDirect(N*4).order(ByteOrder.nativeOrder()).asIntBuffer();
+    public void onCreate(Bundle state){super.onCreate(state);TextView label=new TextView(this);label.setText("正在检查降噪精度与运动边界");setContentView(label);new Thread(this::test,"Noise-GPU-QA").start();}
+    private void test(){JSONObject report=new JSONObject();EGLDisplay display=EGL14.EGL_NO_DISPLAY;EGLContext context=EGL14.EGL_NO_CONTEXT;EGLSurface surface=EGL14.EGL_NO_SURFACE;
+        try{
+            display=EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY);int[] v=new int[2];require(EGL14.eglInitialize(display,v,0,v,1),"EGL initialize");
+            EGLConfig[] cfg=new EGLConfig[1];int[] count=new int[1];require(EGL14.eglChooseConfig(display,new int[]{EGL14.EGL_RENDERABLE_TYPE,EGLExt.EGL_OPENGL_ES3_BIT_KHR,EGL14.EGL_SURFACE_TYPE,EGL14.EGL_PBUFFER_BIT,EGL14.EGL_RED_SIZE,8,EGL14.EGL_GREEN_SIZE,8,EGL14.EGL_BLUE_SIZE,8,EGL14.EGL_NONE},0,cfg,0,1,count,0)&&count[0]>0,"EGL config");
+            context=EGL14.eglCreateContext(display,cfg[0],EGL14.EGL_NO_CONTEXT,new int[]{EGL14.EGL_CONTEXT_CLIENT_VERSION,3,EGL14.EGL_NONE},0);surface=EGL14.eglCreatePbufferSurface(display,cfg[0],new int[]{EGL14.EGL_WIDTH,W,EGL14.EGL_HEIGHT,H,EGL14.EGL_NONE},0);require(EGL14.eglMakeCurrent(display,surface,surface,context),"EGL current");
+            report.put("renderer",GLES30.glGetString(GLES30.GL_RENDERER));report.put("version",GLES30.glGetString(GLES30.GL_VERSION));android.opengl.Matrix.setIdentityM(matrix,0);
+            int[] ids=new int[1];GLES30.glGenTextures(1,ids,0);source=ids[0];GLES30.glBindTexture(GLES30.GL_TEXTURE_2D,source);GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,GLES30.GL_TEXTURE_MIN_FILTER,GLES30.GL_NEAREST);GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,GLES30.GL_TEXTURE_MAG_FILTER,GLES30.GL_NEAREST);GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,GLES30.GL_TEXTURE_WRAP_S,GLES30.GL_CLAMP_TO_EDGE);GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D,GLES30.GL_TEXTURE_WRAP_T,GLES30.GL_CLAMP_TO_EDGE);GLES30.glTexImage2D(GLES30.GL_TEXTURE_2D,0,GLES30.GL_RGB10_A2,W,H,0,GLES30.GL_RGBA,GLES30.GL_UNSIGNED_INT_2_10_10_10_REV,null);
+            reducer=new TemporalNoiseReducer(W,H,false,false);int[] pixels=new int[N];
+            for(int i=0;i<N;i++){int g=i%1024;pixels[i]=pack(g*13%1024,g,g*47%1024);}int[] result=render(pixels,0,33333333L);int gradientError=maxError(pixels,result);boolean[] values=new boolean[1024];for(int pixel:result)values[(pixel>>>10)&1023]=true;int distinct=0;for(boolean value:values)if(value)distinct++;
+            require(gradientError<=1&&distinct>=1000,"10-bit gradient/color preservation");for(int n=0;n<20;n++)result=render(pixels,0,33333333L);int constantError=maxError(pixels,result);require(constantError<=1,"static color stability");report.put("gradientDistinctGreenValues",distinct);report.put("gradientMaxErrorCode10",gradientError);report.put("constantColorMaxErrorCode10",constantError);
+            reducer.reset();int motionError=0;for(int f=0;f<15;f++){for(int i=0;i<N;i++){int x=i%W,y=i/W;int c=x>=f*3&&x<f*3+8&&y>=8&&y<24?900:120;pixels[i]=pack(c,c,c);}result=render(pixels,0,33333333L);motionError=Math.max(motionError,maxError(pixels,result));}require(motionError<=1,"moving edge ghosting");report.put("highContrastMovingEdgeMaxErrorCode10",motionError);
+            reducer.reset();int softError=0;for(int f=0;f<15;f++){for(int i=0;i<N;i++){int x=i%W,y=i/W;int c=x>=f*3&&x<f*3+8&&y>=8&&y<24?508:500;pixels[i]=pack(c,c,c);}result=render(pixels,0,33333333L);softError=Math.max(softError,maxError(pixels,result));}require(softError<=4,"bounded low-contrast correction");report.put("lowContrastMovingEdgeMaxErrorCode10",softError);
+            Arrays.fill(pixels,pack(505,505,505));result=render(pixels,0,100000000L);require(maxError(pixels,result)<=1,"gap reset");report.put("gapResetMaxErrorCode10",maxError(pixels,result));Arrays.fill(pixels,pack(509,509,509));result=render(pixels,1,33333333L);require(maxError(pixels,result)<=1,"source reset");report.put("sourceResetMaxErrorCode10",maxError(pixels,result));
+            reducer.reset();Random random=new Random(203);double before=0,after=0,bias=0;long samples=0;
+            for(int f=0;f<90;f++){for(int i=0;i<N;i++){int r=512+(int)Math.round(random.nextGaussian()*2.4),g=512+(int)Math.round(random.nextGaussian()*2.4),b=512+(int)Math.round(random.nextGaussian()*2.4);pixels[i]=pack(r,g,b);}result=render(pixels,0,33333333L);if(f<10)continue;for(int i=0;i<N;i++)for(int k=0;k<3;k++){int a=(pixels[i]>>>(k*10))&1023,b=(result[i]>>>(k*10))&1023;before+=(a-512)*(a-512);after+=(b-512)*(b-512);bias+=b-a;samples++;}}
+            double ratio=Math.sqrt(after/before);require(ratio<.9,"noise reduction magnitude");require(Math.abs(bias/samples)<.25,"color/brightness bias");report.put("noiseInputRmsCode10",Math.sqrt(before/samples));report.put("noiseOutputRmsCode10",Math.sqrt(after/samples));report.put("noiseRmsRatio",ratio);report.put("meanColorChangeCode10",bias/samples);report.put("filter",reducer.report());report.put("passed",true);
+        }catch(Throwable error){try{report.put("passed",false);report.put("error",error.toString());}catch(Exception ignored){}}
+        finally{try{if(reducer!=null)reducer.release();if(source!=0)GLES30.glDeleteTextures(1,new int[]{source},0);}catch(Exception ignored){}if(display!=EGL14.EGL_NO_DISPLAY){EGL14.eglMakeCurrent(display,EGL14.EGL_NO_SURFACE,EGL14.EGL_NO_SURFACE,EGL14.EGL_NO_CONTEXT);if(surface!=EGL14.EGL_NO_SURFACE)EGL14.eglDestroySurface(display,surface);if(context!=EGL14.EGL_NO_CONTEXT)EGL14.eglDestroyContext(display,context);EGL14.eglTerminate(display);}}
+        try(FileOutputStream file=new FileOutputStream(new File(getExternalFilesDir(null),"noise-gpu-report.json"))){file.write(report.toString(2).getBytes("UTF-8"));}catch(Exception ignored){}runOnUiThread(()->finish());
+    }
+    private int[] render(int[] pixels,int sourceIndex,long delta){GLES30.glActiveTexture(GLES30.GL_TEXTURE0);GLES30.glBindTexture(GLES30.GL_TEXTURE_2D,source);upload.clear();upload.put(pixels).position(0);GLES30.glTexSubImage2D(GLES30.GL_TEXTURE_2D,0,0,0,W,H,GLES30.GL_RGBA,GLES30.GL_UNSIGNED_INT_2_10_10_10_REV,upload);time+=delta;reducer.render(source,matrix,time,sourceIndex);GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER,reducer.framebuffer());download.clear();GLES30.glReadPixels(0,0,W,H,GLES30.GL_RGBA,GLES30.GL_UNSIGNED_INT_2_10_10_10_REV,download);TemporalNoiseReducer.check("noise read 10bit");int[] values=new int[N];download.position(0);download.get(values);GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER,0);return values;}
+    private static int pack(int r,int g,int b){return r|(g<<10)|(b<<20)|(3<<30);}
+    private static int maxError(int[] a,int[] b){int max=0;for(int i=0;i<a.length;i++)for(int k=0;k<3;k++)max=Math.max(max,Math.abs(((a[i]>>>(k*10))&1023)-((b[i]>>>(k*10))&1023)));return max;}
+    private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
+}

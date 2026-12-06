@@ -1,0 +1,164 @@
+[
+  {
+    "name": "settings",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/settings/materialsymbolsrounded/settings_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_settings.xml"
+  },
+  {
+    "name": "cameraswitch",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/cameraswitch/materialsymbolsrounded/cameraswitch_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_cameraswitch.xml"
+  },
+  {
+    "name": "screen_share",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/screen_share/materialsymbolsrounded/screen_share_24px.xml",
+    "file": "outputs/OpenGateLab/experiments/unused-res/ic_glass_screen_share.xml"
+  },
+  {
+    "name": "aspect_ratio",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/aspect_ratio/materialsymbolsrounded/aspect_ratio_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_aspect_ratio.xml"
+  },
+  {
+    "name": "speed",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/speed/materialsymbolsrounded/speed_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_speed.xml"
+  },
+  {
+    "name": "videocam",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/videocam/materialsymbolsrounded/videocam_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_videocam.xml"
+  },
+  {
+    "name": "hdr_on",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/hdr_on/materialsymbolsrounded/hdr_on_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_hdr_on.xml"
+  },
+  {
+    "name": "exposure",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/exposure/materialsymbolsrounded/exposure_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_exposure.xml"
+  },
+  {
+    "name": "shutter_speed",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/shutter_speed/materialsymbolsrounded/shutter_speed_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_shutter_speed.xml"
+  },
+  {
+    "name": "center_focus_strong",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/center_focus_strong/materialsymbolsrounded/center_focus_strong_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_center_focus_strong.xml"
+  },
+  {
+    "name": "wb_sunny",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/wb_sunny/materialsymbolsrounded/wb_sunny_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_wb_sunny.xml"
+  },
+  {
+    "name": "equalizer",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/equalizer/materialsymbolsrounded/equalizer_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_equalizer.xml"
+  },
+  {
+    "name": "mic",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/mic/materialsymbolsrounded/mic_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_mic.xml"
+  },
+  {
+    "name": "grid_on",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/grid_on/materialsymbolsrounded/grid_on_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_grid_on.xml"
+  },
+  {
+    "name": "contrast",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/contrast/materialsymbolsrounded/contrast_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_contrast.xml"
+  },
+  {
+    "name": "flip",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/flip/materialsymbolsrounded/flip_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_flip.xml"
+  },
+  {
+    "name": "palette",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/palette/materialsymbolsrounded/palette_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_palette.xml"
+  },
+  {
+    "name": "blur_on",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/blur_on/materialsymbolsrounded/blur_on_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_blur_on.xml"
+  },
+  {
+    "name": "brightness_6",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/brightness_6/materialsymbolsrounded/brightness_6_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_brightness_6.xml"
+  },
+  {
+    "name": "description",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/description/materialsymbolsrounded/description_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_description.xml"
+  },
+  {
+    "name": "check",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/check/materialsymbolsrounded/check_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_check.xml"
+  },
+  {
+    "name": "chevron_right",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/chevron_right/materialsymbolsrounded/chevron_right_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_chevron_right.xml"
+  },
+  {
+    "name": "add",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/add/materialsymbolsrounded/add_24px.xml",
+    "file": "outputs/OpenGateLab/experiments/unused-res/ic_glass_add.xml"
+  },
+  {
+    "name": "remove",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/remove/materialsymbolsrounded/remove_24px.xml",
+    "file": "outputs/OpenGateLab/experiments/unused-res/ic_glass_remove.xml"
+  },
+  {
+    "name": "screen_lock_portrait",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_screen_lock_portrait.xml",
+    "originalReference": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/screen_lock_portrait/materialsymbolsrounded/screen_lock_portrait_24px.xml",
+    "source": "Custom screen outline with a closed padlock; decorative top/bottom bars removed"
+  },
+  {
+    "name": "tune",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/tune/materialsymbolsrounded/tune_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_tune.xml"
+  },
+  {
+    "name": "auto_awesome",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/auto_awesome/materialsymbolsrounded/auto_awesome_24px.xml",
+    "file": "outputs/OpenGateLab/res/drawable/ic_glass_auto_awesome.xml"
+  },
+  {
+    "name": "volume_up",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/volume_up/materialsymbolsrounded/volume_up_24px.xml",
+    "file": "outputs/OpenGateLab/experiments/unused-res/ic_glass_volume_up.xml"
+  },
+  {
+    "name": "info",
+    "url": "https://raw.githubusercontent.com/google/material-design-icons/master/symbols/android/info/materialsymbolsrounded/info_24px.xml",
+    "file": "outputs/OpenGateLab/experiments/unused-res/ic_glass_info.xml"
+  },
+  {
+    "name": "phone_back",
+    "source": "User-approved rear-display module: 904:572 rounded frame, two vertically aligned equal lens circles; no handset outline",
+    "file": "res/drawable/ic_glass_phone_back.xml",
+    "referencePage": "https://www.mi.com/prod/xiaomi-17-pro/specs"
+  },
+  {
+    "name": "dv",
+    "source": "Custom DV letter outline, replacing generic HDR lettering on the Dolby menu option",
+    "file": "res/drawable/ic_glass_dv.xml"
+  },
+  {
+    "name": "screen_unlock_portrait",
+    "source": "Custom matching screen outline with an open padlock; no decorative bars",
+    "file": "res/drawable/ic_glass_screen_unlock_portrait.xml"
+  }
+]

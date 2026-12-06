@@ -1,0 +1,6 @@
+package cn.opengatelab.camera;
+import android.media.*;import android.util.Range;import java.util.*;
+/** Tiers are app choices derived from the selected encoder's real allowed range. */
+final class BitrateOptions {
+ static int[] tiers(int width,int height,int fps,int dynamic){String name=VideoEncoder.findEncoder(VideoEncoder.format(width,height,fps,12000000,dynamic));if(name==null)return new int[]{12000000};String mime=dynamic==VideoEncoder.DOLBY?MediaFormat.MIMETYPE_VIDEO_DOLBY_VISION:MediaFormat.MIMETYPE_VIDEO_HEVC;for(MediaCodecInfo info:new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos())if(info.getName().equals(name)){MediaCodecInfo.CodecCapabilities cap=info.getCapabilitiesForType(mime);Range<Integer> range=cap.getVideoCapabilities().getBitrateRange();ArrayList<Integer> accepted=new ArrayList<>();for(double scale:new double[]{1,.75,.5,.25}){int rate=range.clamp((int)Math.max(1000000,Math.floor(range.getUpper()*scale/1000000)*1000000));try{if(cap.isFormatSupported(VideoEncoder.format(width,height,fps,rate,dynamic))&&!accepted.contains(rate))accepted.add(rate);}catch(Exception ignored){}}if(!accepted.isEmpty()){int[] out=new int[accepted.size()];for(int i=0;i<out.length;i++)out[i]=accepted.get(i);return out;}}return new int[]{12000000};}
+}
